@@ -8,4 +8,4 @@ Stay tuned for updates as we expand the wiki with additional tutorials, examples
 
 Topics:
 
-- [text](url)
+- [How to create custom emulator plugins](https://github.com/Blocksembler/blocksembler-frontend/wiki/Custom-Emulator-Plugins)
