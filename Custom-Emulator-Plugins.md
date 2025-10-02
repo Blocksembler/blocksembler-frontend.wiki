@@ -21,6 +21,29 @@ In order to define a plugin, you need to define following properties:
 | blocklyGenerator   | Code generator that converts Blockly blocks into assembly code.               |
 | formatter          | Instance of an object that inheritats form `BaseFormatter` which is used to format (pretty-print) assembly code.  |
 
+To define these properties, create a `plugin.ts` file in your plugin folder that exports a JSON object with all required fields. For reference, you can check the `plugin.ts in the `anna` architecture folder.
+
+```js
+import {AnnaEmulator} from "@/architectures/anna/emulator";
+import {setupBlocklyBlocks} from "@/architectures/anna/blocks";
+import {toolbox} from "@/architectures/anna/toolbox";
+import {AnnaBlocklyGenerator} from "@/architectures/anna/generator";
+import {AnnaAssemblyParser} from "@/architectures/anna/parser";
+import {AnnaCodeFormatter} from "@/architectures/anna/formatter";
+import {ArchitecturePlugin} from "@/types/plugin";
+
+export default {
+    name: "anna",
+    fileExtension: "ac",
+    parser: new AnnaAssemblyParser(),
+    emulator: new AnnaEmulator(),
+    setupBlockBlocks: setupBlocklyBlocks,
+    blocklyToolbox: toolbox,
+    blocklyGenerator: new AnnaBlocklyGenerator().generator,
+    formatter: new AnnaCodeFormatter()
+} satisfies ArchitecturePlugin;
+```
+
 ## Step 3: Implement the Instruction Set
 
 `TODO`
