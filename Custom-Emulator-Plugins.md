@@ -380,4 +380,10 @@ const architecturePluginKey = window.env["DEFAULT_ARCHITECTURE"] || 'arc'; // <<
 // ...
 ```
 
+To test your implementation, start the development server with:
+
+```bash
+npm run dev
+
+
 
