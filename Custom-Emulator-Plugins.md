@@ -19,14 +19,16 @@ cd src/architectures/arc
 
 We are starting by defining a new Emulator, that is going to emulate your custom hardware, therefore this is also the place were we define all available registers, memory and word size. Every custom emulator needs to inherit from the `BaseEmulator` class.
 
-
-> [!CAUTION]  
+> [!NOTE]  
 > Depending on your development environment, you may encounter an error stating that `null` is not assignable to `InstructionFactory` 
 > for the third argument of the super constructor call. This happens because every emulator requires a corresponding `InstructionFactory`
 > implementation that defines how binary code is transformed into machine instruction objects. However, we will address this issue in
 > the next step.
 
+
 ```typescript
+/* src/architectures/arc/emulator.ts */
+
 import {BaseEmulator, Word} from "@/architectures/emulator";
 
 export const addressSize = 8;
@@ -35,7 +37,10 @@ class ArcEmulator extends BaseEmulator {
     constructor() {
         const registers = {
             'pc': Word.fromSignedIntValue(0, addressSize),
-            'acc': Word.fromSignedIntValue(0, addressSize),
+            'r0': Word.fromSignedIntValue(0, addressSize),
+            'r1': Word.fromSignedIntValue(0, addressSize),
+            'r2': Word.fromSignedIntValue(0, addressSize),
+            'r3': Word.fromSignedIntValue(0, addressSize),
         }
 
 
@@ -43,3 +48,53 @@ class ArcEmulator extends BaseEmulator {
     }
 }
 ```
+
+## Step 2: Defining the `arc`-Instructions + `ArcInstructionFactory` scaffold.
+
+As mentioned in the previous step, our emulator requires an instruction factory that can translate both binary code and source code into instruction objects. Our new `ArcInstructionFactory` therefore needs to implement the `InstructionFactory` interface, which defines two methods: `createFromMnemonic` and `createFromOpCode`.
+
+- **`createFromMnemonic(mnemonic: string): Instruction`**  
+  Takes a mnemonic as its argument and returns the corresponding instruction object.  
+  *Example:* Passing `add` will return an `AddInstruction` object.
+
+- **`createFromOpCode(memory: Memory, address: number): Instruction`**  
+  Takes two arguments: a reference to the emulator memory and the address within that memory.  
+  Based on the binary layout of the instruction at that address, it returns the appropriate machine instruction object.
+
+
+> [!NOTE]  
+> For now, it is fine if the instruction factory always returns an `AddInstruction` object, since these methods are required to return a valid instruction.  
+> In later steps, we will add the logic that distinguishes between the different available instructions.
+
+
+```typescript
+/* src/architectures/instructions.ts */
+
+class ArcInstructionFactory implements InstructionFactory {
+    createFromMnemonic(mnemonic: string, args: Array<string>): BaseInstruction {
+        return new AddInstruction()
+    }
+
+    createFromOpCode(memory: Array<MemoryLocation>, address: number): BaseInstruction {
+        return new AddInstruction()
+    }
+
+}
+
+class AddInstruction extends BaseInstruction {
+
+}
+```
+
+After defining the instruction factory scaffold, we can update our emulator so that it instantiates a new instruction factory within its constructor.
+
+```typescript
+// ...
+class ArcEmulator extends BaseEmulator {
+    constructor() {
+        // ...
+        super(registers, addressSize, new ArcInstructionFactory(), null);
+    }
+}
+```
+
