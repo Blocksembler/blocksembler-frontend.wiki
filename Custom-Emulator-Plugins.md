@@ -157,6 +157,19 @@ E.g. the binary code `00000110` can be translated in following components:
 
 Assuming that `add` instructions are represented by the opcode `0000` this binary instrution can be interpreted as `add r1 r3`.
 
+In each instruction class we need to override following three methods:
+
+- **`toString()`**  
+  Returns the assembly code representation of the instruction.  
+
+- **`toMachineCode()`**  
+  Returns the binary (machine) code of the instruction.  
+
+- **`executeOn(emulator: Emulator)`**  
+  Receives an emulator object as a parameter and manipulates the emulator state according to the instruction’s semantics.  
+  *Important:* Instructions are **not** responsible for incrementing the `pc` register.  
+
+
 ```typescript
 /* src/architectures/arc/instructions.ts */
 
@@ -195,3 +208,4 @@ class AddInstruction extends BaseInstruction {
     }
 }
 ```
+
