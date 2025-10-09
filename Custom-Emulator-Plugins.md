@@ -1,69 +1,45 @@
 # Developing a Custom Emulator Plugin
 
-Blocksembler already provides a small selection of hardware implementation (e.g. the ANNA architecture). However, if the available plugins do not meet your needs, you can implement your own emulator plugin. This wiki page guides you through the required steps to run Blocksembler with your custom emulator plugin.
+Blocksembler already provides a small selection of hardware implementations (e.g., the `ANNA` architecture). However, if the available plugins do not meet your requirements, you can create your own emulator plugin.
 
-## Step 1: Create a new Plugin Folder
+In this tutorial, we will implement a plugin for a custom 8-bit hardware architecture called `ARC`, which only supports the sequential execution of arithmetic instructions. For more advanced topics such as conditional jumps, please refer to the reference implementation of ANNA, which demonstrates the concepts needed to implement most modern architectures.
 
-Blocksembler plugins are organized in the src/architectures directory. To add a new architecture, start by creating a dedicated subfolder named after the architecture you want to implement.
+Hint: All commands in this tutorial assume that your present working directory is the root directory of your local `blocksembler-frontend` repository.
 
-## Step 2: Define the Plugin
+## Step 1: Creating a plugin folder
 
-In order to define a plugin, you need to define following properties:
+Blocksembler plugins are stored in the `src/architectures` folder. By convention, each plugin folder is named after the corresponding architecture it implements, using lowercase letters. Therefore, we will add a new folder named `arc` to this directory.
 
-| Property Name      | Description                                                                 |
-|--------------------|-----------------------------------------------------------------------------|
-| name               | String identifier of the architecture (used for folder and plugin naming).  |
-| fileExtensions     | File extension used when exporting source code (e.g. `.asm`).               |
-| parser             | Instance of an object that inheritats from `BaseParser` which is used to parse source code. |
-| emulator           | Instance of an object that inheritats from `BaseEmulator` which is used to emulate assembly programs. |
-| setupBlocklyBlocks | Function to define and register the custom Blockly blocks for this plugin.  |
-| blocklyToolbox     | JSON definition of the Blockly toolbox layout and available categories as specified by the blockly library. |
-| blocklyGenerator   | Code generator that converts Blockly blocks into assembly code.               |
-| formatter          | Instance of an object that inheritats form `BaseFormatter` which is used to format (pretty-print) assembly code.  |
-
-To define these properties, create a `plugin.ts` file in your plugin folder that exports a JSON object with all required fields. For reference, you can check the `plugin.ts in the `anna` architecture folder.
-
-```js
-import {AnnaEmulator} from "@/architectures/anna/emulator";
-import {setupBlocklyBlocks} from "@/architectures/anna/blocks";
-import {toolbox} from "@/architectures/anna/toolbox";
-import {AnnaBlocklyGenerator} from "@/architectures/anna/generator";
-import {AnnaAssemblyParser} from "@/architectures/anna/parser";
-import {AnnaCodeFormatter} from "@/architectures/anna/formatter";
-import {ArchitecturePlugin} from "@/types/plugin";
-
-export default {
-    name: "anna",
-    fileExtension: "ac",
-    parser: new AnnaAssemblyParser(),
-    emulator: new AnnaEmulator(),
-    setupBlockBlocks: setupBlocklyBlocks,
-    blocklyToolbox: toolbox,
-    blocklyGenerator: new AnnaBlocklyGenerator().generator,
-    formatter: new AnnaCodeFormatter()
-} satisfies ArchitecturePlugin;
+```bash
+mkdir src/architectures/arc
+cd src/architectures/arc
 ```
 
-## Step 3: Implement the Instruction Set
+## Step 2: Define a new Emulator
 
-`TODO`
+We are starting by defining a new Emulator, that is going to emulate your custom hardware, therefore this is also the place were we define all available registers, memory and word size. Every custom emulator needs to inherit from the `BaseEmulator` class.
 
-## Step 4: Implement the Emulator Class
 
-`TODO`
+> [!CAUTION]  
+> Depending on your development environment, you may encounter an error stating that `null` is not assignable to `InstructionFactory` 
+> for the third argument of the super constructor call. This happens because every emulator requires a corresponding `InstructionFactory`
+> implementation that defines how binary code is transformed into machine instruction objects. However, we will address this issue in
+> the next step.
 
-## Step 5: Implement the Assembly Parser
+```typescript
+import {BaseEmulator, Word} from "@/architectures/emulator";
 
-`TODO`
+export const addressSize = 8;
 
-## Step 6: Define the Blockrepresentations
+class ArcEmulator extends BaseEmulator {
+    constructor() {
+        const registers = {
+            'pc': Word.fromSignedIntValue(0, addressSize),
+            'acc': Word.fromSignedIntValue(0, addressSize),
+        }
 
-`TODO`
 
-## Step 7: Implement the Assembly Code Generator
-
-`TODO`
-
-## Step 8: Registrate the Plugin
-
-`TODO`
+        super(registers, addressSize, null, null);
+    }
+}
+```
