@@ -327,7 +327,7 @@ export default {
     fileExtension: "asm",
     parser: new BaseParser(),
     emulator: new ArcEmulator(),
-    setupBlockBlocks: setupBlocklyBlocks,
+    setupBlocklyBlocks: setupBlocklyBlocks,
     blocklyToolbox: toolbox,
     blocklyGenerator: new ArcBlocklyGenerator().generator,
     formatter: new BaseFormatter()
