@@ -70,6 +70,10 @@ As mentioned in the previous step, our emulator requires an instruction factory 
 ```typescript
 /* src/architectures/instructions.ts */
 
+import {InstructionFactory, MemoryLocation} from "@/types/emulator";
+import {BaseInstruction} from "@/architectures/instructions";
+import {BaseEmulator} from "@/architectures/emulator";
+
 class ArcInstructionFactory implements InstructionFactory {
     createFromMnemonic(mnemonic: string, args: Array<string>): BaseInstruction {
         return new AddInstruction()
