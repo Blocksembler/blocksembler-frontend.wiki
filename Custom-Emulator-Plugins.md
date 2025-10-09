@@ -209,3 +209,175 @@ class AddInstruction extends BaseInstruction {
 }
 ```
 
+## Step 5: Defining a parser
+
+Since most assembly languages follow a similar syntax, *Blocksembler* already provides a customizable assembly code parser. To keep this tutorial short, we are going to use this default parser for our `arc` plugin.
+
+
+> [!NOTE]  
+> Checkout the `AnnaParser` to learn more about ways to customize the default behavior of the `BaseParser`.
+
+## Step 6: Defining the Blockly Blocks.
+
+```typescript
+/* src/architectures/blocks.ts */
+
+import * as Blockly from "blockly";
+
+export const setupBlocklyBlocks = () => Blockly.common.defineBlocksWithJsonArray([
+    {
+        type: "add-instruction",
+        message0: "add %1 and %2 and store result to first argument",
+        args0: [
+            {
+                type: "field_number",
+                name: "argA",
+                value: 0,
+                min: 0,
+                max: 3,
+            },
+            {
+                type: "field_number",
+                name: "argB",
+                value: 0,
+                min: 0,
+                max: 3,
+            },        
+        ],
+        inputsInline: true,
+        previousStatement: ["instruction", "label"],
+        nextStatement: ["instruction"],
+        colour: 230,
+    },
+];
+```
+
+## Step 7: Defining the Blockly toolbox.
+
+```typescript
+/* src/architectures/toolbox.ts */
+
+export const toolbox = {
+    kind: "flyoutToolbox",
+    contents: [
+        {
+            kind: "block",
+            type: "add-instruction",
+        }
+    ]
+};
+```
+
+## Step 8: Defining the Blockly Code Generator.
+
+```typescript
+/* src/architectures/generator.ts */
+
+import {BaseBlocklyGenerator, Order} from "@/architectures/generator";
+import {Block, Generator} from "blockly";
+
+
+export class ArcBlocklyGenerator extends BaseBlocklyGenerator {
+    constructor() {
+        super("anna");
+    }
+
+    setupGenerator(): void {
+        super.setupGenerator();
+
+        this.generator.forBlock["add-instruction"] = (block: Block): string => {
+            const argA = block.getFieldValue("argA");
+            const argB = block.getFieldValue("argB");
+
+            return `add ${argA} ${argB}`;
+        };
+    }
+}
+``` 
+
+## Step 9: Putting all Pieces together.
+
+A plugin consists of the following components:  
+
+- `name`  
+- `fileExtension`  
+- `parser`  
+- `emulator`  
+- `setupBlockBlocks`  
+- `blocklyToolbox`  
+- `blocklyGenerator`  
+- `formatter`  
+
+All of these components are combined into a single `ArchitecturePlugin` object, located at  
+`src/architectures/arc/plugin.ts`.  
+
+```typescript
+/* src/architectures/plugin.ts */
+
+import {ArcEmulator} from "@/architectures/arc/emulator";
+import {setupBlocklyBlocks} from "@/architectures/arc/blocks";
+import {toolbox} from "@/architectures/arc/toolbox";
+import {ArcBlocklyGenerator} from "@/architectures/arc/generator";
+import {BaseParser} from "@/architectures/parser";
+import {BaseFormatter} from "@/architectures/formatter";
+import {ArchitecturePlugin} from "@/types/plugin";
+
+export default {
+    name: "arc",
+    fileExtension: "asm",
+    parser: new BaseParser(),
+    emulator: new ArcEmulator(),
+    setupBlockBlocks: setupBlocklyBlocks,
+    blocklyToolbox: toolbox,
+    blocklyGenerator: new ArcBlocklyGenerator().generator,
+    formatter: new BaseFormatter()
+} satisfies ArchitecturePlugin;
+```
+
+**IMPORTANT: ** Finally, we need to add the plugin to the pluginRegistry and set the name of the new plugin as the default plugin:
+
+```typescript
+/* src/architectures/pluginRegistry.ts */
+
+import anna from "@/architectures/anna/plugin"
+import armlet from "@/architectures/armlet/plugin"
+
+// !! we need to import our new plugin
+import arc from "@/architectures/arc/plugin"
+
+import {ArchitecturePlugin} from "@/types/plugin";
+
+// !! here we add our plugin to the already existing plugins.
+let plugins: Array<ArchitecturePlugin> = [anna, armlet, arc];
+export const pluginRegistry: Record<string, ArchitecturePlugin> = {};
+
+for (const plugin of plugins) {
+    pluginRegistry[plugin.name] = plugin;
+}
+
+```
+
+Finally, we can set the default plugin to `arc`:
+
+```typescript
+import {reactive} from "vue";
+import {BlocksemblerSettings} from "@/settings";
+import {pluginRegistry} from "@/architectures/pluginRegistry";
+import {setupDefaultBlocks} from "@/architectures/blocks";
+import {logEvent} from "@/logging";
+import {ArchitecturePlugin} from "@/types/plugin";
+import {WorkspaceListener} from "@/types/state";
+import {UUIDTypes, v4 as uuidv4} from "uuid";
+
+declare global {
+    interface Window {
+        env: Record<string, string>;
+    }
+}
+
+const architecturePluginKey = window.env["DEFAULT_ARCHITECTURE"] || 'arc'; // <<<--- This is were we can define the default plugin name
+
+// ...
+```
+
+
