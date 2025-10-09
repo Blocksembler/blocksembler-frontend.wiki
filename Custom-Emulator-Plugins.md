@@ -101,6 +101,12 @@ class ArcEmulator extends BaseEmulator {
 ## Step 3 - Extending the `ArcInstructionFactory`
 
 ```typescript
+/* src/architectures/arc/instructions.ts */
+
+import {InstructionFactory, MemoryLocation} from "@/types/emulator";
+import {BaseInstruction} from "@/architectures/instructions";
+import {BaseEmulator} from "@/architectures/emulator";
+
 export class ArcInstructionFactory implements InstructionFactory {
     createFromMnemonic(mnemonic: string, args: Array<string>): BaseInstruction {
         if (mnemonic === "add") {
@@ -125,6 +131,9 @@ export class ArcInstructionFactory implements InstructionFactory {
     }
 
 }
+
+// ...
+
 ```
 
 
@@ -145,6 +154,14 @@ E.g. the binary code `00000110` can be translated in following components:
 Assuming that `add` instructions are represented by the opcode `0000` this binary instrution can be interpreted as `add r1 r3`.
 
 ```typescript
+/* src/architectures/arc/instructions.ts */
+
+import {InstructionFactory, MemoryLocation} from "@/types/emulator";
+import {BaseInstruction} from "@/architectures/instructions";
+import {BaseEmulator} from "@/architectures/emulator";
+
+// ...
+
 class AddInstruction extends BaseInstruction {
 
     get argA(): number {
