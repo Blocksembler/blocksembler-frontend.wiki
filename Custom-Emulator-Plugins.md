@@ -98,3 +98,79 @@ class ArcEmulator extends BaseEmulator {
 }
 ```
 
+## Step 3 - Extending the `ArcInstructionFactory`
+
+```typescript
+export class ArcInstructionFactory implements InstructionFactory {
+    createFromMnemonic(mnemonic: string, args: Array<string>): BaseInstruction {
+        if (mnemonic === "add") {
+            return new AddInstruction(args);
+        }
+
+        throw Error("Unknown mnemonic: " + mnemonic);
+    }
+
+    createFromOpCode(memory: Array<MemoryLocation>, address: number): BaseInstruction {
+        const binaryCode = memory[address].value.toBitString();
+        const opcode = binaryCode.slice(0, 4);
+
+        if (opcode === "0000") {
+            const argA = binaryCode.slice(4, 8);
+            const argB = binaryCode.slice(8, 12);
+
+            return new AddInstruction([`r${parseInt(argA, 2)}`, `r${parseInt(argB,2)}`]);
+        }
+
+        throw Error("Unknown opcode: " + opcode);
+    }
+
+}
+```
+
+
+## Step 4 - Implementing the `add` instruction
+
+For this tutorial, we assume the instruction layout `ooooaabb` , where  
+
+- `o` denotes the **opcode**  
+- `a` denotes the **first argument**  
+- `b` denotes the **second argument**  
+ 
+E.g. the binary code `00000110` can be translated in following components:
+
+- opcode = `0000`
+- first argument = `01` (-> 1)
+- second argument = `11` (-> 3)
+
+Assuming that `add` instructions are represented by the opcode `0000` this binary instrution can be interpreted as `add r1 r3`.
+
+```typescript
+class AddInstruction extends BaseInstruction {
+
+    get argA(): number {
+        const argA = this.args[0];
+        return parseInt(argA[1]);
+    }
+
+    get argB(): number {
+        const argB = this.args[1];
+        return parseInt(argB[1]);
+    }
+
+    toString(): string {
+        return super.toString();
+    }
+
+    toMachineCode(): string {
+        const opCode = "0000"
+        return opCode + this.argA.toString(2).padStart(2, "0") + this.argB.toString(2).padStart(2, "0");
+    }
+
+    executeOn(e: BaseEmulator) {
+        const regA = e.registers[`r${this.argA}`]
+        const regB = e.registers[`r${this.argB}`]
+
+        regA.set(regA.add(regB));
+    }
+}
+```
