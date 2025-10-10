@@ -279,7 +279,7 @@ import {Block, Generator} from "blockly";
 
 export class ArcBlocklyGenerator extends BaseBlocklyGenerator {
     constructor() {
-        super("anna");
+        super("arc");
     }
 
     setupGenerator(): void {
