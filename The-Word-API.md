@@ -38,4 +38,11 @@ let w5 = Word.fromSignedIntValue(12, 8);
 let result = w4.add(w5);
 
 console.log(result.toSignedIntValue()); // 44
+
+// Since Word objects are immutable, the add operation does not
+// modify the current instance. Instead, it returns a new Word object
+// representing the result.
+
+console.log(result === w4); // false
+console.log(result === w5); // false
 ```
