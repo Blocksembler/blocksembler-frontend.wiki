@@ -334,7 +334,7 @@ export default {
 } satisfies ArchitecturePlugin;
 ```
 
-**IMPORTANT: ** Finally, we need to add the plugin to the pluginRegistry and set the name of the new plugin as the default plugin:
+**IMPORTANT:** Finally, we need to add the plugin to the pluginRegistry and set the name of the new plugin as the default plugin:
 
 ```typescript
 /* src/architectures/pluginRegistry.ts */
