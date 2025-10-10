@@ -384,6 +384,4 @@ To test your implementation, start the development server with:
 
 ```bash
 npm run dev
-
-
-
+```
