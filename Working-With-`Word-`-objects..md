@@ -1,5 +1,3 @@
-# `Word`
-
 The Word class provides a convenient abstraction for working with fixed-size binary words. It supports standard arithmetic and logical operations, seamless handling of two’s complement representation, and easy conversion between binary and decimal forms. By encapsulating low-level bit manipulations, Word enables developers to perform precise binary computations while keeping code clear and expressive.
 
 This document gives a short introduction on how to work with `Word` objects.
