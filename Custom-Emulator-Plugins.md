@@ -7,14 +7,15 @@ In this tutorial, we will implement a plugin for a custom 8-bit hardware archite
 This wikipage is going to guid you through all the steps to implement a custom hardware architecture plugin. The required steps are:
 
 1) [Creating a plugin folder](#step-1-creating-a-plugin-folder)
-2) [Define a new Emulator]()
-3) [Defining the `arc`-Instructions + `ArcInstructionFactory` scaffold]()
-4) [Extending the `ArcInstructionFactory`]()
-5) [Implementing the `add` instruction]()
-6) [Defining a parser]()
-7) [Defining the Blockly toolbox]()
-8) [Defining the Blockly Code Generator]()
-9) [Putting all Pieces together]()
+2) [Define a new Emulator](#step-2-define-a-new-emulator)
+3) [Defining the `arc`-Instructions + `ArcInstructionFactory` scaffold](#step-3-defining-the-arc-instructions--arcinstructionfactory-scaffold)
+4) [Extending the `ArcInstructionFactory`](#step-4---extending-the-arcinstructionfactory)
+5) [Implementing the `add` instruction](#step-5---implementing-the-add-instruction)
+6) [Defining a parser](#step-6-defining-a-parser)
+7) [Defining the Blockly blocks](#step-7-defining-the-blockly-blocks)
+8) [Defining the Blockly toolbox](#step-8-defining-the-blockly-toolbox)
+9) [Defining the Blockly Code Generator](#step-9-defining-the-blockly-code-generator)
+10) [Putting all Pieces together](#step-10-putting-all-pieces-together)
 
 Hint: All commands in this tutorial assume that your present working directory is the root directory of your local `blocksembler-frontend` repository.
 
