@@ -4,7 +4,22 @@ Blocksembler already provides a small selection of hardware implementations (e.g
 
 In this tutorial, we will implement a plugin for a custom 8-bit hardware architecture called `ARC`, which only supports the sequential execution of arithmetic instructions. For more advanced topics such as conditional jumps, please refer to the reference implementation of ANNA, which demonstrates the concepts needed to implement most modern architectures.
 
+This wikipage is going to guid you through all the steps to implement a custom hardware architecture plugin. The required steps are:
+
+1) [Creating a plugin folder](#step-1-creating-a-plugin-folder)
+2) [Define a new Emulator]()
+3) [Defining the `arc`-Instructions + `ArcInstructionFactory` scaffold]()
+4) [Extending the `ArcInstructionFactory`]()
+5) [Implementing the `add` instruction]()
+6) [Defining a parser]()
+7) [Defining the Blockly toolbox]()
+8) [Defining the Blockly Code Generator]()
+9) [Putting all Pieces together]()
+
 Hint: All commands in this tutorial assume that your present working directory is the root directory of your local `blocksembler-frontend` repository.
+
+## Preliminary steps
+Before getting started we need to clone and set up the `blocksembler-frontend`. The required steps can be found [here](https://github.com/Blocksembler/blocksembler-frontend?tab=readme-ov-file#run-from-source)
 
 ## Step 1: Creating a plugin folder
 
@@ -49,7 +64,7 @@ class ArcEmulator extends BaseEmulator {
 }
 ```
 
-## Step 2: Defining the `arc`-Instructions + `ArcInstructionFactory` scaffold.
+## Step 3: Defining the `arc`-Instructions + `ArcInstructionFactory` scaffold.
 
 As mentioned in the previous step, our emulator requires an instruction factory that can translate both binary code and source code into instruction objects. Our new `ArcInstructionFactory` therefore needs to implement the `InstructionFactory` interface, which defines two methods: `createFromMnemonic` and `createFromOpCode`.
 
@@ -102,7 +117,7 @@ class ArcEmulator extends BaseEmulator {
 }
 ```
 
-## Step 3 - Extending the `ArcInstructionFactory`
+## Step 4 - Extending the `ArcInstructionFactory`
 
 ```typescript
 /* src/architectures/arc/instructions.ts */
@@ -141,7 +156,7 @@ export class ArcInstructionFactory implements InstructionFactory {
 ```
 
 
-## Step 4 - Implementing the `add` instruction
+## Step 5 - Implementing the `add` instruction
 
 For this tutorial, we assume the instruction layout `ooooaabb` , where  
 
@@ -209,7 +224,7 @@ class AddInstruction extends BaseInstruction {
 }
 ```
 
-## Step 5: Defining a parser
+## Step 6: Defining a parser
 
 Since most assembly languages follow a similar syntax, *Blocksembler* already provides a customizable assembly code parser. To keep this tutorial short, we are going to use this default parser for our `arc` plugin.
 
@@ -217,7 +232,7 @@ Since most assembly languages follow a similar syntax, *Blocksembler* already pr
 > [!NOTE]  
 > Checkout the `AnnaParser` to learn more about ways to customize the default behavior of the `BaseParser`.
 
-## Step 6: Defining the Blockly Blocks.
+## Step 7: Defining the Blockly Blocks.
 
 ```typescript
 /* src/architectures/blocks.ts */
@@ -252,7 +267,7 @@ export const setupBlocklyBlocks = () => Blockly.common.defineBlocksWithJsonArray
 ];
 ```
 
-## Step 7: Defining the Blockly toolbox.
+## Step 8: Defining the Blockly toolbox.
 
 ```typescript
 /* src/architectures/toolbox.ts */
@@ -268,7 +283,7 @@ export const toolbox = {
 };
 ```
 
-## Step 8: Defining the Blockly Code Generator.
+## Step 9: Defining the Blockly Code Generator.
 
 ```typescript
 /* src/architectures/generator.ts */
@@ -295,7 +310,7 @@ export class ArcBlocklyGenerator extends BaseBlocklyGenerator {
 }
 ``` 
 
-## Step 9: Putting all Pieces together.
+## Step 10: Putting all Pieces together.
 
 A plugin consists of the following components:  
 
