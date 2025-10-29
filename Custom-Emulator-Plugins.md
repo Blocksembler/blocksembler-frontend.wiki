@@ -22,6 +22,13 @@ Hint: All commands in this tutorial assume that your present working directory i
 ## Preliminary steps
 Before getting started we need to clone and set up the `blocksembler-frontend`. The required steps can be found [here](https://github.com/Blocksembler/blocksembler-frontend?tab=readme-ov-file#run-from-source)
 
+As this application is built using TypeScript, _Vue.js_ and _Blockly_ we recommend to get familiar with these technologies by reading the according tutorials provided by the respective projects.
+
+- [TypeScript Handbook](https://www.typescriptlang.org/docs/handbook/intro.html)
+- [vue.js Guide](https://vuejs.org/guide/introduction.html)
+- [Blockly Getting Started](https://developers.google.com/blockly/guides/get-started/what-is-blockly)
+- [Blockly Codelabs](https://blocklycodelabs.dev/)
+
 ## Step 1: Creating a plugin folder
 
 Blocksembler plugins are stored in the `src/architectures` folder. By convention, each plugin folder is named after the corresponding architecture it implements, using lowercase letters. Therefore, we will add a new folder named `arc` to this directory.
