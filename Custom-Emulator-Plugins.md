@@ -224,10 +224,6 @@ class AddInstruction extends BaseInstruction {
         return this.args[1];
     }
 
-    toString(): string {
-        return super.toString();
-    }
-
     toMachineCode(): string {
         const opCode = "0000"
 
