@@ -217,13 +217,11 @@ import {BaseEmulator} from "@/architectures/emulator";
 class AddInstruction extends BaseInstruction {
 
     get argA(): number {
-        const argA = this.args[0];
-        return parseInt(argA[1]);
+        return this.args[0];
     }
 
     get argB(): number {
-        const argB = this.args[1];
-        return parseInt(argB[1]);
+        return this.args[1];
     }
 
     toString(): string {
@@ -232,7 +230,11 @@ class AddInstruction extends BaseInstruction {
 
     toMachineCode(): string {
         const opCode = "0000"
-        return opCode + this.argA.toString(2).padStart(2, "0") + this.argB.toString(2).padStart(2, "0");
+
+        const registerNumberArgA = parseInt(this.getA()[1]);
+        const registerNumberArgB = parseInt(this.getB()[1]);
+
+        return opCode + registerNumberArgA.toString(2).padStart(2, "0") + registerNumberArgB.toString(2).padStart(2, "0");
     }
 
     executeOn(e: BaseEmulator) {
