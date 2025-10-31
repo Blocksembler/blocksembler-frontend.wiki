@@ -155,10 +155,10 @@ export class ArcInstructionFactory implements InstructionFactory {
         const opcode = binaryCode.slice(0, 4);
 
         if (opcode === "0000") {
-            const argA = binaryCode.slice(4, 8);
-            const argB = binaryCode.slice(8, 12);
+            const argARegisterNumber = binaryCode.slice(4, 8);
+            const argBRegisterNumber = binaryCode.slice(8, 12);
 
-            return new AddInstruction([`r${parseInt(argA, 2)}`, `r${parseInt(argB,2)}`]);
+            return new AddInstruction([`r${parseInt(argARegisterNumber, 2)}`, `r${parseInt(argBRegisterNumber, 2)}`]);
         }
 
         throw Error("Unknown opcode: " + opcode);
