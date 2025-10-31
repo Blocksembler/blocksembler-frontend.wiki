@@ -390,8 +390,6 @@ for (const plugin of plugins) {
 
 ```
 
-Finally, we can set the default plugin to `arc`:
-
 ```typescript
 import {reactive} from "vue";
 import {BlocksemblerSettings} from "@/settings";
