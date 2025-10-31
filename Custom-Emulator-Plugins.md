@@ -197,6 +197,11 @@ In each instruction class we need to override following three methods:
   *Important:* Instructions are **not** responsible for incrementing the `pc` register.  
 
 
+> [!NOTE]
+> Blocksembler provides a custom API for working with binary numbers (words). In case you are not yet familiar with this API there is a 
+> separate [wiki page](https://github.com/Blocksembler/blocksembler-frontend/wiki/The-Word-API) providing a introduction to it.
+
+
 ```typescript
 /* src/architectures/arc/instructions.ts */
 
