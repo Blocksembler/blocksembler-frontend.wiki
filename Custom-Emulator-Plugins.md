@@ -49,6 +49,10 @@ We are starting by defining a new Emulator, that is going to emulate your custom
 > the next step.
 
 
+> [!NOTE]
+> Blocksembler provides a custom API for working with binary numbers (words). In case you are not yet familiar with this API there is a 
+> separate [wiki page](https://github.com/Blocksembler/blocksembler-frontend/wiki/The-Word-API) providing a introduction to it.
+
 ```typescript
 /* src/architectures/arc/emulator.ts */
 
