@@ -120,7 +120,10 @@ class AddInstruction extends BaseInstruction {
 After defining the instruction factory scaffold, we can update our emulator so that it instantiates a new instruction factory within its constructor.
 
 ```typescript
+/* src/architectures/arc/emulator.ts */
+
 // ...
+
 class ArcEmulator extends BaseEmulator {
     constructor() {
         // ...
