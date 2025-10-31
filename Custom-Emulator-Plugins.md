@@ -238,8 +238,8 @@ class AddInstruction extends BaseInstruction {
     }
 
     executeOn(e: BaseEmulator) {
-        const regA = e.registers[`r${this.argA}`]
-        const regB = e.registers[`r${this.argB}`]
+        const regA = e.registers[this.argA]
+        const regB = e.registers[this.argB]
 
         regA.set(regA.add(regB));
     }
